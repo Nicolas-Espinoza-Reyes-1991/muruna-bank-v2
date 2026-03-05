@@ -2,10 +2,10 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { ApplicationRef } from '@angular/core';
 import { createCustomElement } from '@angular/elements';
 import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app';
+import { App } from './app/app';
 import { LegacyWidgetComponent } from './app/legacy-widget';
 
-bootstrapApplication(AppComponent, appConfig)
+bootstrapApplication(App, appConfig)
   .then((appRef: ApplicationRef) => {
     // 🚀 Validación SSR: Solo registramos el Web Component si estamos en el navegador
     if (typeof window !== 'undefined' && typeof customElements !== 'undefined') {
