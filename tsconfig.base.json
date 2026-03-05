@@ -16,7 +16,8 @@
     "baseUrl": ".",
     "paths": {
       "auth/Routes": ["auth/src/app/remote-entry/entry.routes.ts"],
-      "dashboard/Routes": ["dashboard/src/app/remote-entry/entry.routes.ts"]
+      "dashboard/Routes": ["dashboard/src/app/remote-entry/entry.routes.ts"],
+      "@muruna-bank-v2/shared-state": ["shared-state/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
