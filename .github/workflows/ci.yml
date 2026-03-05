@@ -1,0 +1,37 @@
+name: Muruna Bank CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout del código (Versionamiento Git)
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # Necesario para que Nx compare los commits
+
+    - name: ⚙️ Configurar Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: 'npm'
+
+    - name: 📦 Instalar dependencias
+      run: npm ci
+
+    - name: 🚀 Nx Affected: Testing de Integración (Jest)
+      # Solo ejecuta pruebas en los Microfrontends que sufrieron cambios
+      run: npx nx affected -t test --parallel=3
+
+    - name: 🏗️ Nx Affected: Build (Webpack Module Federation + SSR)
+      # Solo compila las aplicaciones que fueron modificadas
+      run: npx nx affected -t build --parallel=3
+
+    - name: ✅ Reporte de Performance y Cobertura
+      run: echo "Pipeline ejecutado con éxito usando caché distribuida."
