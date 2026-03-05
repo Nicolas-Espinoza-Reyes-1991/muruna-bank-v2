@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
 })
 export class RemoteEntryComponent implements OnInit, OnDestroy {
   // 1. Requisito Cumplido: Signals (Estado global/local moderno y reactivo)
-  estadoUsuario = signal('Cliente Preferencial');
+  estadoUsuario = signal('Cliente VIP');
 
   // 2. Requisito Cumplido: Zone.js (Control de Change Detection)
   private ngZone = inject(NgZone);
